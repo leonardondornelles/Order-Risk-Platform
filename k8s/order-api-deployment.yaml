@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: order-api
-          image: order-api:0.3
+          image: order-api:0.4
           envFrom:
             - configMapRef:
                 name: order-api-config

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class ApiExceptionHandler {
 
     @ExceptionHandler(InvalidOrderException.class)
-    public ProblemDetail handleInvalidOrder(IllegalArgumentException e){
+    public ProblemDetail handleInvalidOrder(InvalidOrderException e){
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 }
