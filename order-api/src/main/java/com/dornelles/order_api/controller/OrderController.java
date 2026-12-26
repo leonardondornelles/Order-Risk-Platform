@@ -13,7 +13,7 @@ public class OrderController {
 
     @GetMapping("/orders")
     public List<Order> getOrders(){
-        List<Order> lista = new ArrayList();
+        List<Order> lista = new ArrayList<>();
         Order test1 = new Order(1L, "PETR4", "BUY", 100, new BigDecimal("38.50"));
         Order test2 = new Order(2L, "NVIDIA", "BUY", 100, new BigDecimal("38.50"));
         lista.add(test1);
