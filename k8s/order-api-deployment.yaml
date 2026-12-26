@@ -14,7 +14,16 @@ spec:
     spec:
       containers:
         - name: order-api
-          image: order-api:0.1
+          image: order-api:0.3
+          envFrom:
+            - configMapRef:
+                name: order-api-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: password
           ports:
             - containerPort: 8080
           readinessProbe:
