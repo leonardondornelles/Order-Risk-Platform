@@ -4,6 +4,7 @@ import com.dornelles.order_api.application.CreateOrderUseCase;
 import com.dornelles.order_api.application.ListOrdersUseCase;
 import com.dornelles.order_api.application.requests.CreateOrderRequest;
 import com.dornelles.order_api.domain.Order;
+import com.dornelles.order_api.domain.OrderStatus;
 import com.dornelles.order_api.domain.Side;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +34,7 @@ class OrderApiApplicationTests {
 		Order created = createOrder.execute(
 				new CreateOrderRequest("PETR4", Side.BUY,100, new BigDecimal("38.50")));
 		assertThat(listOrders.execute()).extracting(Order::id).contains(created.id());
+		assertThat(created.status()).isEqualTo(OrderStatus.PENDING);
 	}
 
 }

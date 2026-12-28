@@ -1,6 +1,7 @@
 package com.dornelles.order_api.adapters.persistence;
 
 import com.dornelles.order_api.domain.Order;
+import com.dornelles.order_api.domain.OrderStatus;
 import com.dornelles.order_api.domain.Side;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -37,11 +38,15 @@ public class OrderEntity {
     @Column(nullable = false, precision = 19, scale = 4)
     private BigDecimal price;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private OrderStatus status;
+
     static OrderEntity fromDomain(Order order) {
-        return new OrderEntity(order.id(), order.symbol(), order.side(), order.quantity(), order.price());
+        return new OrderEntity(order.id(), order.symbol(), order.side(), order.quantity(), order.price(), order.status());
     }
 
     Order toDomain() {
-        return new Order(id, symbol, side, quantity, price);
+        return new Order(id, symbol, side, quantity, price, status);
     }
 }
